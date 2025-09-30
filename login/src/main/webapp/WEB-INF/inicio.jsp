@@ -10,7 +10,7 @@
     <body>
         <c:if test="${not empty sessionScope.usuarioLogueado}">
             <h1>Bienvenid@ de vuelta a la aplicación de Login y Registro, ${sessionScope.usuarioLogueado.nombre}!</h1>
-            <button href="/logout">Cerrar sesión</button>
+            <a href="/logout">Cerrar sesión</a>
         </c:if>
     </body>
 </html>

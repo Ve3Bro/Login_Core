@@ -22,7 +22,6 @@ public class ControladorUsuarios {
     @Autowired
     private ServicioUsuarios servU;
 
-    // Mostrar formulario de registro/login
     @GetMapping("/")
     public String mostrarFormulario(Model model) {
         model.addAttribute("nuevoUsuario", new Usuario());
@@ -30,27 +29,25 @@ public class ControladorUsuarios {
         return "index";
     }
 
-    // Registro de usuario
     @PostMapping("/procesa/registro")
     public String agregarUsuario(@Valid @ModelAttribute("nuevoUsuario") Usuario nuevoUsuario,
                                  BindingResult validaciones,
-                                 Model model) {
-        // Validar que contraseñas coincidan
+                                 Model model,
+                                 HttpSession session) {
+
         if(!nuevoUsuario.getContrasenia().equals(nuevoUsuario.getConfirmacionContrasenia())){
             validaciones.rejectValue("confirmacionContrasenia", "contraseniaNoCoinciden", "Las contraseñas no coinciden");
         }
 
-        // Si hay errores, regresar al formulario
         if(validaciones.hasErrors()){
             model.addAttribute("loginUsuario", new LoginUsuario());
             return "index";
         }
-
-        this.servU.agregarUsuario(nuevoUsuario);
+        Usuario usuarioGuardado = this.servU.agregarUsuario(nuevoUsuario);
+        session.setAttribute("usuarioLogueado", usuarioGuardado);
         return "redirect:/inicio";
     }
 
-    // Login de usuario
     @PostMapping("/procesa/login")
     public String procesarLogin(@Valid @ModelAttribute("loginUsuario") LoginUsuario loginUsuario,
                                 BindingResult validaciones,
@@ -69,13 +66,10 @@ public class ControladorUsuarios {
             model.addAttribute("nuevoUsuario", new Usuario());
             return "index";
         }
-
-        // Guardar usuario en sesión
         session.setAttribute("usuarioLogueado", validarLogin);
         return "redirect:/inicio";
     }
 
-    // Página de inicio, solo accesible si hay sesión
     @GetMapping("/inicio")
     public String mostrarInicio(HttpSession session, Model model) {
         Usuario usuario = (Usuario) session.getAttribute("usuarioLogueado");
@@ -88,7 +82,6 @@ public class ControladorUsuarios {
         return "inicio";
     }
 
-    // Logout seguro
     @GetMapping("/logout")
     public String cerrarSesion(HttpSession session, Model model) {
         session.invalidate();
