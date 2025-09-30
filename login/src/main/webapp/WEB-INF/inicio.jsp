@@ -9,13 +9,8 @@
     </head>
     <body>
         <c:if test="${not empty sessionScope.usuarioLogueado}">
-            <h1>Bienvenido, ${sessionScope.usuarioLogueado.nombre}!</h1>
-            <p>Has iniciado sesión correctamente.</p>
-            <a href="/logout">Cerrar sesión</a>
-        </c:if>
-
-        <c:if test="${empty sessionScope.usuarioLogueado}">
-            <p>No estás logueado. <a href="/">Iniciar sesión</a></p>
+            <h1>Bienvenid@ de vuelta a la aplicación de Login y Registro, ${sessionScope.usuarioLogueado.nombre}!</h1>
+            <button href="/logout">Cerrar sesión</button>
         </c:if>
     </body>
 </html>
